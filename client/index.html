@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg">
+  <title>轻食记</title>
+  <script>
+    try {
+      const platformRaw = '{{{__platform__}}}';
+      const platformData = platformRaw.charAt(0) === '{' && platformRaw.charAt(1) === '{' ? {} : JSON.parse(platformRaw);
+      window.__platform__ = { ...platformData, showBadge: false };
+      window.__platform_data__ = { ...(window.__platform_data__ || {}), showBadge: false };
+    } catch (e) {
+      console.error('Failed to parse __platform__', e);
+    }
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/index.tsx"></script>
+</body>
+
+</html>

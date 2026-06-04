@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="LiteBites salad bowl icon">
+  <defs>
+    <linearGradient id="bowlFill" x1="72" y1="104" x2="178" y2="202" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C8FFC8"/>
+      <stop offset="1" stop-color="#8EF0A0"/>
+    </linearGradient>
+    <linearGradient id="leafFill" x1="70" y1="58" x2="184" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9FFC8"/>
+      <stop offset="1" stop-color="#92EF9D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Transparent background by design: no background rect -->
+
+  <!-- Lettuce / greens -->
+  <path d="M50 108
+           C57 97 65 98 76 101
+           C74 90 82 78 96 80
+           C101 65 116 61 126 72
+           C137 55 156 60 160 74
+           C171 63 189 68 193 84
+           C204 82 211 86 211 96
+           C211 105 205 111 196 112
+           L62 112
+           C55 112 51 111 50 108Z"
+        fill="url(#leafFill)" stroke="#075B17" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M83 89 C95 91 103 96 107 106"
+        fill="none" stroke="#075B17" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 73 C119 84 118 94 113 104"
+        fill="none" stroke="#075B17" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M139 70 C137 83 142 91 154 96"
+        fill="none" stroke="#075B17" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M165 83 C158 90 153 98 151 108"
+        fill="none" stroke="#075B17" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M183 96 C177 100 173 104 170 111"
+        fill="none" stroke="#075B17" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Top rim -->
+  <path d="M42 111 H214"
+        fill="none" stroke="#075B17" stroke-width="7"
+        stroke-linecap="round"/>
+
+  <!-- Bowl -->
+  <path d="M42 112
+           C45 154 72 183 108 187
+           H148
+           C184 183 211 154 214 112
+           Z"
+        fill="url(#bowlFill)" stroke="#075B17" stroke-width="7"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Bowl foot -->
+  <path d="M94 187 H162 V200 H94 Z"
+        fill="#9AF0A3" stroke="#075B17" stroke-width="7"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Bowl inner detail -->
+  <path d="M94 185 H141"
+        fill="none" stroke="#075B17" stroke-width="6"
+        stroke-linecap="round"/>
+</svg>
