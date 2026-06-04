@@ -28,6 +28,9 @@ const MEAL_CATEGORY_MAP: Record<string, { label: string; value: string }> = {
   porridge: { label: '羹', value: 'dishType:羹' },
   dish: { label: '菜', value: 'dishType:菜' },
   salad: { label: '沙拉', value: 'dishType:沙拉' },
+  beauty: { label: '美容', value: 'benefitType:美容' },
+  nourish: { label: '养颜', value: 'benefitType:养颜' },
+  slimming: { label: '瘦身', value: 'benefitType:瘦身' },
   favorites: { label: '收藏', value: 'favorites' },
 };
 const DISPLAY_LABEL_MAP: Record<string, string> = {
@@ -116,6 +119,8 @@ function getFilterLabel(value: string) {
     label = value.replace('chapter:', '');
   } else if (value.startsWith('dishType:')) {
     label = value.replace('dishType:', '');
+  } else if (value.startsWith('benefitType:')) {
+    label = value.replace('benefitType:', '');
   } else if (value.startsWith('babyTag:')) {
     label = value.replace('babyTag:', '');
   } else if (value.startsWith('pregPostTag:')) {
@@ -133,10 +138,6 @@ function getFilterLabel(value: string) {
 
 function getDetailFilterContext(value: string) {
   const label = getFilterLabel(value);
-
-  if (value.startsWith('dishType:') || value.startsWith('chapter:')) {
-    return { label: '品类', filters: BOOK_CHAPTERS, prefix: 'chapter' };
-  }
 
   if (value === 'baby' || value.startsWith('babyTag:')) {
     return { label: '宝宝', filters: BABY_FILTERS, prefix: 'babyTag' };
@@ -170,6 +171,22 @@ function getRecipeDishType(recipe: IRecipe) {
   if (recipe.title.includes('汤')) return '汤';
   if (recipe.title.includes('羹')) return '羹';
   return '菜';
+}
+
+function getRecipeBenefitTypes(recipe: IRecipe) {
+  const haystack = [
+    getRecipeChapter(recipe),
+    recipe.title,
+    recipe.intro || '',
+    ...(recipe.tags || []),
+  ].join(' ');
+  const types: string[] = [];
+
+  if (haystack.includes('美容')) types.push('美容');
+  if (haystack.includes('养颜')) types.push('养颜');
+  if (haystack.includes('瘦身') || haystack.includes('减脂')) types.push('瘦身');
+
+  return types;
 }
 
 function readStoredFavorites() {
@@ -413,6 +430,8 @@ export default function RecipesSection() {
           ? getRecipeChapter(recipe) === getFilterLabel(activeMealCategory)
           : activeMealCategory.startsWith('dishType:')
             ? getRecipeDishType(recipe) === getFilterLabel(activeMealCategory)
+          : activeMealCategory.startsWith('benefitType:')
+            ? getRecipeBenefitTypes(recipe).includes(getFilterLabel(activeMealCategory))
           : activeMealCategory.startsWith('babyTag:')
             ? recipe.category === 'baby' && recipe.tags.includes(getFilterLabel(activeMealCategory))
           : activeMealCategory.startsWith('pregnancyTag:')
@@ -442,6 +461,7 @@ export default function RecipesSection() {
   const isDetailedFilterActive =
     activeMealCategory.startsWith('chapter:') ||
     activeMealCategory.startsWith('dishType:') ||
+    activeMealCategory.startsWith('benefitType:') ||
     activeMealCategory.startsWith('babyTag:') ||
     activeMealCategory.startsWith('pregnancyTag:') ||
     activeMealCategory.startsWith('postpartumTag:') ||

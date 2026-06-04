@@ -39,6 +39,22 @@ function getDishType(recipe) {
   return '菜';
 }
 
+function getBenefitTypes(recipe) {
+  const haystack = [
+    getChapter(recipe),
+    recipe.title || '',
+    recipe.intro || '',
+    ...(recipe.tags || []),
+  ].join(' ');
+  const types = [];
+
+  if (haystack.includes('美容')) types.push('美容');
+  if (haystack.includes('养颜')) types.push('养颜');
+  if (haystack.includes('瘦身') || haystack.includes('减脂')) types.push('瘦身');
+
+  return types;
+}
+
 function getPage(recipe) {
   const source = recipe.source || '';
   const match = source.match(/页码\s*(\d+)/);
@@ -52,6 +68,7 @@ function csvCell(value) {
 
 const headers = [
   '大分类',
+  '功能分类',
   '细分',
   '名称',
   '引用图片',
@@ -66,6 +83,7 @@ const headers = [
 
 const rows = recipes.map((recipe) => [
   getDishType(recipe),
+  getBenefitTypes(recipe),
   getChapter(recipe),
   recipe.title,
   recipe.image,
