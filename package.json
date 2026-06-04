@@ -27,6 +27,7 @@
     "book:sync-mineru": "node scripts/sync-mineru-book-data.cjs",
     "book:import-baby": "node scripts/import-baby-books.cjs",
     "book:import-pregnancy": "node scripts/import-pregnancy-postpartum-book.cjs",
+    "recipes:export-csv": "node scripts/export-recipes-catalog.cjs",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:e2e": "jest --config test/e2e/jest.config.js",

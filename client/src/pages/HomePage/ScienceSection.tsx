@@ -55,40 +55,14 @@ function getArticleSummary(content: string) {
 }
 
 const ARTICLE_BATCH_SIZE = 8;
-const ARTICLE_WINDOW_SIZE = ARTICLE_BATCH_SIZE * 4;
-
-function useArticleColumnCount() {
-  const getColumns = () => {
-    if (typeof window === 'undefined') return 1;
-    if (window.innerWidth >= 1024) return 3;
-    if (window.innerWidth >= 768) return 2;
-    return 1;
-  };
-
-  const [columns, setColumns] = useState(getColumns);
-
-  useEffect(() => {
-    const onResize = () => setColumns(getColumns());
-    onResize();
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-
-  return columns;
-}
 
 export default function ScienceSection() {
   const [selectedArticle, setSelectedArticle] = useState<IArticle | null>(null);
   const [visibleCount, setVisibleCount] = useState(ARTICLE_BATCH_SIZE);
-  const loadPreviousRef = useRef<HTMLDivElement>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
-  const columnCount = useArticleColumnCount();
   const visibleEnd = Math.min(visibleCount, typedArticles.length);
-  const articleWindowStart = Math.max(0, visibleEnd - ARTICLE_WINDOW_SIZE);
-  const visibleArticles = typedArticles.slice(articleWindowStart, visibleEnd);
+  const visibleArticles = typedArticles.slice(0, visibleEnd);
   const hasMoreArticles = visibleEnd < typedArticles.length;
-  const hasPreviousArticles = articleWindowStart > 0;
-  const topSpacerHeight = Math.ceil(articleWindowStart / columnCount) * 310;
 
   useEffect(() => {
     if (selectedArticle) {
@@ -118,22 +92,6 @@ export default function ScienceSection() {
     return () => observer.disconnect();
   }, [hasMoreArticles, visibleEnd]);
 
-  useEffect(() => {
-    const node = loadPreviousRef.current;
-    if (!node || !hasPreviousArticles) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0]?.isIntersecting) return;
-        setVisibleCount((count) => Math.max(ARTICLE_BATCH_SIZE, count - ARTICLE_BATCH_SIZE));
-      },
-      { rootMargin: '900px 0px' },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [articleWindowStart, hasPreviousArticles]);
-
   return (
     <section className="w-full overflow-x-hidden scroll-mt-20 bg-[hsl(40_30%_97%)]" id="science">
       <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-16 overflow-x-hidden">
@@ -146,9 +104,6 @@ export default function ScienceSection() {
             营养科普
           </h2>
         </div>
-
-        {topSpacerHeight > 0 && <div aria-hidden="true" style={{ height: topSpacerHeight }} />}
-        <div ref={loadPreviousRef} className="h-px" aria-hidden="true" />
 
         <motion.div
           className="columns-1 md:columns-2 lg:columns-3 gap-3 md:gap-4"
@@ -173,7 +128,7 @@ export default function ScienceSection() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute top-3 left-3 bg-primary/90 text-primary-foreground text-xs font-medium rounded-full px-3 py-1">
-                  第 {articleWindowStart + index + 1} 篇
+                  第 {index + 1} 篇
                 </div>
               </div>
 

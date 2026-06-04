@@ -23,6 +23,11 @@ const MEAL_CATEGORY_MAP: Record<string, { label: string; value: string }> = {
   baby: { label: '宝宝', value: 'baby' },
   pregnancy: { label: '孕期', value: 'pregnancy' },
   postpartum: { label: '产后', value: 'postpartum' },
+  juice: { label: '汁', value: 'dishType:汁' },
+  soup: { label: '汤', value: 'dishType:汤' },
+  porridge: { label: '羹', value: 'dishType:羹' },
+  dish: { label: '菜', value: 'dishType:菜' },
+  salad: { label: '沙拉', value: 'dishType:沙拉' },
   favorites: { label: '收藏', value: 'favorites' },
 };
 const DISPLAY_LABEL_MAP: Record<string, string> = {
@@ -31,7 +36,14 @@ const DISPLAY_LABEL_MAP: Record<string, string> = {
   产后营养餐: '产后',
 };
 
-const BOOK_CHAPTERS = ['瘦身菜', '养颜羹', '美容汤', '沙拉', '蔬果汁'];
+const BOOK_CHAPTERS = ['蔬果汁', '美容汤', '养颜羹', '瘦身菜', '沙拉'];
+const CHAPTER_DISH_TYPE_MAP: Record<string, string> = {
+  蔬果汁: '汁',
+  美容汤: '汤',
+  养颜羹: '羹',
+  瘦身菜: '菜',
+  沙拉: '沙拉',
+};
 const BABY_FILTERS = [
   '4-6月启蒙辅食',
   '6-8月辅食',
@@ -102,6 +114,8 @@ function getFilterLabel(value: string) {
   let label = value;
   if (value.startsWith('chapter:')) {
     label = value.replace('chapter:', '');
+  } else if (value.startsWith('dishType:')) {
+    label = value.replace('dishType:', '');
   } else if (value.startsWith('babyTag:')) {
     label = value.replace('babyTag:', '');
   } else if (value.startsWith('pregPostTag:')) {
@@ -119,6 +133,10 @@ function getFilterLabel(value: string) {
 
 function getDetailFilterContext(value: string) {
   const label = getFilterLabel(value);
+
+  if (value.startsWith('dishType:') || value.startsWith('chapter:')) {
+    return { label: '品类', filters: BOOK_CHAPTERS, prefix: 'chapter' };
+  }
 
   if (value === 'baby' || value.startsWith('babyTag:')) {
     return { label: '宝宝', filters: BABY_FILTERS, prefix: 'babyTag' };
@@ -139,6 +157,19 @@ function getDetailFilterContext(value: string) {
   }
 
   return null;
+}
+
+function getRecipeDishType(recipe: IRecipe) {
+  const chapter = getRecipeChapter(recipe);
+  if (CHAPTER_DISH_TYPE_MAP[chapter]) {
+    return CHAPTER_DISH_TYPE_MAP[chapter];
+  }
+
+  if (recipe.title.includes('沙拉')) return '沙拉';
+  if (recipe.title.includes('汁') || recipe.title.includes('饮')) return '汁';
+  if (recipe.title.includes('汤')) return '汤';
+  if (recipe.title.includes('羹')) return '羹';
+  return '菜';
 }
 
 function readStoredFavorites() {
@@ -380,6 +411,8 @@ export default function RecipesSection() {
           : false) ||
         (activeMealCategory.startsWith('chapter:')
           ? getRecipeChapter(recipe) === getFilterLabel(activeMealCategory)
+          : activeMealCategory.startsWith('dishType:')
+            ? getRecipeDishType(recipe) === getFilterLabel(activeMealCategory)
           : activeMealCategory.startsWith('babyTag:')
             ? recipe.category === 'baby' && recipe.tags.includes(getFilterLabel(activeMealCategory))
           : activeMealCategory.startsWith('pregnancyTag:')
@@ -408,6 +441,7 @@ export default function RecipesSection() {
   const hasMoreRecipes = visibleEnd < filteredRecipes.length;
   const isDetailedFilterActive =
     activeMealCategory.startsWith('chapter:') ||
+    activeMealCategory.startsWith('dishType:') ||
     activeMealCategory.startsWith('babyTag:') ||
     activeMealCategory.startsWith('pregnancyTag:') ||
     activeMealCategory.startsWith('postpartumTag:') ||

@@ -201,7 +201,6 @@ const CalculatorSection: React.FC = () => {
                         <p className="font-medium text-foreground text-sm">{item.name}</p>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <label className="text-xs text-muted-foreground whitespace-nowrap">克数</label>
                         <Input
                           type="number"
                           min="0"
@@ -222,6 +221,40 @@ const CalculatorSection: React.FC = () => {
                       </div>
                     </div>
                   ))}
+                </div>
+              )}
+
+              {selectedFoods.length > 0 && (
+                <div className="mt-4 rounded-xl border border-border bg-card p-4">
+                  <h3 className="text-base font-semibold text-foreground mb-4">营养总计</h3>
+
+                  <div className="space-y-4">
+                    <div className="text-center p-4 bg-gradient-to-br from-primary/10 to-accent/10 rounded-xl">
+                      <p className="text-sm text-muted-foreground mb-1">总热量</p>
+                      <p className="text-3xl font-bold text-primary">{totals.calories}</p>
+                      <p className="text-xs text-muted-foreground mt-1">千卡 (kcal)</p>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-3">
+                      <div className="text-center p-3 bg-muted/30 rounded-xl">
+                        <p className="text-xs text-muted-foreground mb-1">蛋白质</p>
+                        <p className="text-lg font-semibold text-foreground">{totals.protein}g</p>
+                      </div>
+                      <div className="text-center p-3 bg-muted/30 rounded-xl">
+                        <p className="text-xs text-muted-foreground mb-1">碳水</p>
+                        <p className="text-lg font-semibold text-foreground">{totals.carbs}g</p>
+                      </div>
+                      <div className="text-center p-3 bg-muted/30 rounded-xl">
+                        <p className="text-xs text-muted-foreground mb-1">脂肪</p>
+                        <p className="text-lg font-semibold text-foreground">{totals.fat}g</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between text-xs text-muted-foreground pt-2 border-t border-border">
+                      <span>共 {selectedFoods.length} 种食材</span>
+                      <span>按100g标准换算</span>
+                    </div>
+                  </div>
                 </div>
               )}
 
@@ -279,43 +312,6 @@ const CalculatorSection: React.FC = () => {
                 </div>
                 <p className="mt-3 text-center text-xs text-muted-foreground">1 大卡 = 4.184 千焦</p>
               </div>
-
-              {selectedFoods.length > 0 && (
-                <div className="bg-card rounded-2xl border border-border shadow-sm p-5 md:p-6">
-                  <h3 className="text-lg font-semibold text-foreground mb-5">营养总计</h3>
-
-                  <div className="space-y-4">
-                    {/* Total Calories */}
-                    <div className="text-center p-4 bg-gradient-to-br from-primary/10 to-accent/10 rounded-xl">
-                      <p className="text-sm text-muted-foreground mb-1">总热量</p>
-                      <p className="text-3xl font-bold text-primary">{totals.calories}</p>
-                      <p className="text-xs text-muted-foreground mt-1">千卡 (kcal)</p>
-                    </div>
-
-                    {/* Nutrition Breakdown */}
-                    <div className="grid grid-cols-3 gap-3">
-                      <div className="text-center p-3 bg-muted/30 rounded-xl">
-                        <p className="text-xs text-muted-foreground mb-1">蛋白质</p>
-                        <p className="text-lg font-semibold text-foreground">{totals.protein}g</p>
-                      </div>
-                      <div className="text-center p-3 bg-muted/30 rounded-xl">
-                        <p className="text-xs text-muted-foreground mb-1">碳水</p>
-                        <p className="text-lg font-semibold text-foreground">{totals.carbs}g</p>
-                      </div>
-                      <div className="text-center p-3 bg-muted/30 rounded-xl">
-                        <p className="text-xs text-muted-foreground mb-1">脂肪</p>
-                        <p className="text-lg font-semibold text-foreground">{totals.fat}g</p>
-                      </div>
-                    </div>
-
-                    {/* Food Count */}
-                    <div className="flex items-center justify-between text-xs text-muted-foreground pt-2 border-t border-border">
-                      <span>共 {selectedFoods.length} 种食材</span>
-                      <span>按100g标准换算</span>
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         </div>
