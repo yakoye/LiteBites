@@ -13,14 +13,7 @@ interface IArticle {
 }
 
 const typedArticles = articles as IArticle[];
-const container = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
-  },
-};
-
-const item = {
+const cardVariants = {
   hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
@@ -105,17 +98,14 @@ export default function ScienceSection() {
           </h2>
         </div>
 
-        <motion.div
-          className="columns-1 md:columns-2 lg:columns-3 gap-3 md:gap-4"
-          variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-        >
+        <div className="columns-1 md:columns-2 lg:columns-3 gap-3 md:gap-4">
           {visibleArticles.map((article, index) => (
             <motion.button
               key={article.id}
-              variants={item}
+              variants={cardVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
               type="button"
               onClick={() => setSelectedArticle(article)}
               className="group mb-3 md:mb-4 w-full min-w-0 break-inside-avoid text-left bg-card rounded-xl border border-border shadow-sm overflow-hidden hover:shadow-md hover:-translate-y-1 transition-all duration-200 [content-visibility:auto] [contain-intrinsic-size:360px]"
@@ -142,7 +132,7 @@ export default function ScienceSection() {
               </div>
             </motion.button>
           ))}
-        </motion.div>
+        </div>
 
         {typedArticles.length > 0 && hasMoreArticles && <div ref={loadMoreRef} className="h-px" aria-hidden="true" />}
       </div>

@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { PlusIcon, Trash2Icon, RotateCcwIcon, SearchIcon, ArrowLeftRightIcon } from 'lucide-react';
+import { Trash2Icon, RotateCcwIcon, SearchIcon, ArrowLeftRightIcon } from 'lucide-react';
+
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import foodDb from '@shared/static/data/food-db.json';
@@ -149,7 +150,8 @@ const CalculatorSection: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 md:gap-8">
           {/* Left: Input Area */}
-          <div className="lg:col-span-3">
+          <div className="order-2 lg:col-span-3">
+
             <div className="bg-card rounded-2xl border border-border shadow-sm p-5 md:p-6">
               <h3 className="text-lg font-semibold text-foreground mb-4">添加食材</h3>
 
@@ -275,7 +277,8 @@ const CalculatorSection: React.FC = () => {
           </div>
 
           {/* Right: Results Area */}
-          <div className="lg:col-span-2">
+          <div className="order-1 lg:col-span-2">
+
             <div className="sticky top-24 space-y-5">
               <div className="bg-card rounded-2xl border border-border shadow-sm p-5 md:p-6">
                 <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">

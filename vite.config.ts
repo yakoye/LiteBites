@@ -7,7 +7,18 @@ export default defineConfig({
   build: {
     outDir: '../dist/client',
     emptyOutDir: true,
+    chunkSizeWarningLimit: 1800,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) return 'vendor';
+          return undefined;
+        },
+      },
+    },
+
   },
+
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./client/src', import.meta.url)),
