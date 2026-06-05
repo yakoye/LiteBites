@@ -90,15 +90,15 @@ npm.cmd run dev -- --host 0.0.0.0         # 启动局域网可访问的 Vite 服
 
 ```text
 ➜  Local:   http://localhost:5173/
-➜  Network: http://192.168.0.21:5173/
-➜  Network: http://172.25.48.1:5173/
-➜  Network: http://172.21.80.1:5173/
+➜  Network: http://192.168.x.x:5173/
+➜  Network: http://172.x.x.x:5173/
+➜  Network: http://172.x.x.x:5173/
 ```
 
 手机和电脑连接同一个 Wi-Fi 后，手机浏览器访问：
 
 ```text
-http://192.168.0.21:5173/
+http://192.168.x.x:5173/
 ```
 
 一般优先使用 `192.168.x.x` 这一类地址。
